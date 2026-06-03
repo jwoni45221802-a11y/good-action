@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧬 칭찬 스티커판</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&display=swap');
+
+:root {
+  --bg: #f0f4ff;
+  --card: #ffffff;
+  --text: #1a2340;
+  --text-soft: #6b7a99;
+  --border: #dde4f5;
+  --shadow: 0 4px 18px rgba(60,80,180,0.10);
+  --shadow-hover: 0 10px 32px rgba(60,80,180,0.18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Nanum Gothic', sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  color: var(--text);
+}
+
+/* ── HEADER ── */
+header {
+  background: linear-gradient(135deg, #1a2a6c 0%, #3a1c71 50%, #1a2a6c 100%);
+  box-shadow: 0 4px 24px rgba(26,42,108,0.3);
+  position: relative; overflow: hidden; z-index: 10;
+}
+header::before {
+  content: '🔬 🧬 ⚗️ 🔭 🧪 🛸 🪐 🌌 ⭐ 🔬 🧬 ⚗️ 🔭 🧪 🛸 🪐 🌌 ⭐';
+  position: absolute; top: 6px; left: 0; right: 0;
+  font-size: 13px; opacity: 0.1; letter-spacing: 10px;
+  pointer-events: none; white-space: nowrap;
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; position: relative; z-index: 2;
+}
+.header-title h1 {
+  font-family: 'Jua', sans-serif; font-size: 24px; color: #fff;
+  text-shadow: 0 0 20px rgba(150,200,255,0.5);
+}
+.header-title .sub { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+.emphasis-tag {
+  font-family: 'Jua', sans-serif;
+  background: linear-gradient(90deg,#ffd740,#ff9f43);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.header-science {
+  font-size: 22px; letter-spacing: 8px; opacity: 0.55;
+  animation: floatY 4s ease-in-out infinite;
+}
+@keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+header::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+  background: linear-gradient(90deg,#4fc3f7,#a78bfa,#f472b6,#fbbf24,#4fc3f7);
+  background-size: 300% 100%;
+  animation: rainbow 4s linear infinite;
+}
+@keyframes rainbow { 0%{background-position:0%} 100%{background-position:300%} }
+
+/* ── DAY TABS ── */
+.day-tabs {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; background: #fff;
+  border-bottom: 2px solid var(--border);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  overflow-x: auto; scrollbar-width: none;
+}
+.day-tabs::-webkit-scrollbar { display: none; }
+.day-tab {
+  flex-shrink: 0; padding: 11px 22px;
+  font-family: 'Jua', sans-serif; font-size: 15px;
+  cursor: pointer; border: none; background: transparent;
+  color: var(--text-soft); transition: all 0.2s;
+  border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap;
+}
+.day-tab:hover { color: var(--text); background: rgba(0,0,0,0.02); }
+.day-tab.active {
+  color: var(--tab-color,#3b6fd4);
+  border-bottom-color: var(--tab-color,#3b6fd4);
+  font-weight: 800;
+}
+.day-tab .day-count { font-size: 11px; opacity: 0.55; margin-left: 3px; }
+
+/* ── LEGEND ── */
+.legend-bar {
+  display: flex; gap: 7px; padding: 9px 18px; flex-wrap: wrap;
+  background: #fff; border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; padding: 4px 11px; border-radius: 20px;
+  border: 1.5px solid; white-space: nowrap; font-weight: 700;
+}
+.legend-care    { background:#fff0f5; border-color:#f9a8d4; color:#be185d; }
+.legend-help    { background:#fff7ed; border-color:#fed7aa; color:#c2410c; }
+.legend-present { background:#f0fdf4; border-color:#86efac; color:#15803d; }
+.legend-clean   { background:#eff6ff; border-color:#93c5fd; color:#1e40af; }
+
+/* ── SYNC STATUS ── */
+.sync-status {
+  font-family: 'Nanum Gothic', sans-serif;
+  font-size: 11px; font-weight: 700;
+  padding: 4px 10px; border-radius: 12px;
+  background: rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.9);
+  border: 1px solid rgba(255,255,255,0.25);
+  white-space: nowrap; transition: all 0.3s;
+}
+.sync-status.ok   { background:rgba(105,240,174,0.25); border-color:rgba(105,240,174,0.5); color:#a7f3d0; }
+.sync-status.err  { background:rgba(255,100,100,0.25); border-color:rgba(255,100,100,0.5); color:#fca5a5; }
+.sync-status.saving { background:rgba(251,191,36,0.25); border-color:rgba(251,191,36,0.5); color:#fde68a; }
+
+/* ── SETUP MODAL ── */
+.setup-overlay {
+  display:none; position:fixed; inset:0;
+  background:rgba(10,20,60,0.7); z-index:500;
+  align-items:center; justify-content:center; backdrop-filter:blur(6px);
+}
+.setup-overlay.open { display:flex; }
+.setup-box {
+  background:white; border-radius:24px; padding:32px 28px;
+  max-width:420px; width:92%; text-align:center;
+  box-shadow:0 24px 60px rgba(0,0,0,0.25);
+  animation:modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.setup-box h2 { font-family:'Jua',sans-serif; font-size:22px; color:#1a2340; margin-bottom:8px; }
+.setup-box p  { font-size:13px; color:#6b7a99; line-height:1.7; margin-bottom:18px; }
+.setup-box .code-box {
+  background:#f0f4ff; border:2px solid #c7d8ff; border-radius:12px;
+  padding:12px 16px; font-family:monospace; font-size:15px; font-weight:800;
+  color:#1a2340; letter-spacing:3px; margin-bottom:16px;
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+.setup-box .code-box span { flex:1; text-align:center; }
+.copy-code-btn {
+  background:#3b6fd4; color:white; border:none; border-radius:8px;
+  padding:5px 12px; font-size:12px; font-weight:700; cursor:pointer;
+  font-family:'Nanum Gothic',sans-serif; transition:all 0.15s;
+}
+.copy-code-btn:hover { background:#2d5bb8; }
+.setup-input {
+  width:100%; padding:11px 14px; border-radius:12px;
+  border:2px solid #c7d8ff; font-family:monospace; font-size:16px;
+  font-weight:800; letter-spacing:3px; text-align:center;
+  color:#1a2340; outline:none; margin-bottom:12px;
+  background:#f8faff;
+}
+.setup-input:focus { border-color:#3b6fd4; }
+.setup-divider { display:flex; align-items:center; gap:10px; margin:16px 0; color:#9fa8da; font-size:12px; }
+.setup-divider::before,.setup-divider::after { content:''; flex:1; height:1px; background:#e0e6f5; }
+.cheer-bar {
+  background: linear-gradient(90deg, #667eea, #764ba2, #667eea);
+  background-size: 200% 100%;
+  padding: 16px 24px; text-align: center;
+  font-family: 'Jua', sans-serif; font-size: 26px; color: white;
+  letter-spacing: 2px; line-height: 1.4;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  animation: cheerBg 6s linear infinite, cheerPulse 3s ease-in-out infinite;
+}
+@keyframes cheerBg { 0%{background-position:0%} 100%{background-position:200%} }
+@keyframes cheerPulse { 0%,100%{opacity:1} 50%{opacity:0.88} }
+.section-wrap { padding: 16px 16px 0; }
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px; flex-wrap: wrap; gap: 8px;
+}
+.section-title {
+  font-family: 'Jua', sans-serif; font-size: 17px; color: var(--text);
+  display: flex; align-items: center; gap: 8px;
+}
+.section-dot { width:10px; height:10px; border-radius:50%; }
+.section-badge {
+  font-size: 12px; color: var(--text-soft);
+  background: #f0f4ff; padding: 3px 12px; border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+/* ── PAGE ── */
+.day-page { display:none; }
+.day-page.active { display:block; }
+
+/* ── SECTION ── */
+.part-section {
+  margin: 0 16px 18px; border-radius: 16px; overflow: hidden;
+  border: 1.5px solid var(--border); background: var(--card);
+  box-shadow: var(--shadow);
+}
+.part-header {
+  padding: 9px 14px; display: flex; align-items: center; justify-content: space-between;
+  background: #f8faff; border-bottom: 1.5px solid var(--border); flex-wrap: wrap; gap: 6px;
+}
+.part-title {
+  font-family: 'Jua', sans-serif; font-size: 14px;
+  display: flex; align-items: center; gap: 7px;
+}
+.part-orb { width:8px; height:8px; border-radius:50%; }
+.part-actions { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+
+.btn-add-group {
+  display:flex; align-items:center; gap:4px;
+  background:#f0fdf4; color:#15803d; border:1.5px solid #86efac;
+  border-radius:8px; padding:3px 10px; font-size:11px; font-weight:700;
+  cursor:pointer; transition:all 0.15s; font-family:'Nanum Gothic',sans-serif; white-space:nowrap;
+}
+.btn-add-group:hover { background:#dcfce7; transform:scale(1.04); }
+.btn-add-group:disabled { opacity:0.35; cursor:not-allowed; transform:none; }
+.btn-del-group {
+  display:flex; align-items:center; gap:4px;
+  background:#fff7ed; color:#c2410c; border:1.5px solid #fed7aa;
+  border-radius:8px; padding:3px 10px; font-size:11px; font-weight:700;
+  cursor:pointer; transition:all 0.15s; font-family:'Nanum Gothic',sans-serif; white-space:nowrap;
+}
+.btn-del-group:hover { background:#ffedd5; transform:scale(1.04); }
+.btn-del-group:disabled { opacity:0.35; cursor:not-allowed; transform:none; }
+.part-reset-btn {
+  background:#fff0f0; color:#e53e3e; border:1px solid #ffcece;
+  border-radius:8px; padding:3px 9px; font-size:11px; cursor:pointer;
+  font-family:'Nanum Gothic',sans-serif; font-weight:700; transition:background 0.15s;
+}
+.part-reset-btn:hover { background:#ffe0e0; }
+.group-count-chip {
+  background:#f0f4ff; color:#3b6fd4; border:1px solid #c7d8ff;
+  border-radius:10px; padding:2px 9px; font-size:11px; font-weight:800;
+  font-family:'Nanum Gothic',sans-serif; white-space:nowrap;
+}
+
+/* ── GROUPS GRID ── */
+.groups-container {
+  display: grid; gap: 14px; padding: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+}
+.groups-container.layout-1 { grid-template-columns: 1fr; }
+.groups-container.layout-2 { grid-template-columns: repeat(2,1fr); }
+.groups-container.layout-3 { grid-template-columns: repeat(3,1fr); }
+.groups-container.layout-4 { grid-template-columns: repeat(4,1fr); }
+.groups-container.layout-5 { grid-template-columns: repeat(5,1fr); }
+.groups-container.layout-6 { grid-template-columns: repeat(3,1fr); }
+
+/* ── GROUP CARD ── */
+.group-card {
+  background: var(--card); border-radius: 16px;
+  border: 1.5px solid var(--border); overflow: hidden;
+  box-shadow: var(--shadow); transition: transform 0.2s, box-shadow 0.2s;
+}
+.group-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-hover); }
+.group-card.new-card { animation: cardAppear 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+@keyframes cardAppear { from{transform:scale(0.7);opacity:0} to{transform:scale(1);opacity:1} }
+
+.group-header {
+  padding: 14px 16px; display:flex; align-items:center; justify-content:space-between;
+  position: relative; min-height: 80px;
+}
+
+/* 사진 업로드 영역 */
+.photo-area {
+  position: relative;
+  width: 62px; height: 62px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.photo-circle {
+  width: 62px; height: 62px; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+}
+.photo-circle:hover {
+  border-color: white;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.28);
+}
+.photo-circle img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+}
+.photo-placeholder {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; color: rgba(255,255,255,0.85); font-size: 9px; font-weight: 700;
+  text-align: center; line-height: 1.3; padding: 4px;
+}
+.photo-placeholder .cam-icon { font-size: 20px; }
+/* 연필 편집 버튼 */
+.photo-edit-btn {
+  position: absolute; bottom: -2px; right: -2px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: white; border: 2px solid rgba(255,255,255,0.8);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  transition: transform 0.15s, box-shadow 0.15s;
+  z-index: 2;
+}
+.photo-edit-btn:hover { transform: scale(1.2); box-shadow: 0 3px 10px rgba(0,0,0,0.3); }
+/* 숨겨진 파일 input */
+.photo-input { display: none; }
+.group-name {
+  font-family:'Jua',sans-serif; font-size:34px; color:white;
+  display:flex; align-items:center; gap:8px;
+}
+.rename-btn {
+  background:rgba(255,255,255,0.25); color:white;
+  border:1px solid rgba(255,255,255,0.4); border-radius:7px;
+  padding:3px 9px; font-size:12px; cursor:pointer; transition:background 0.15s;
+}
+.rename-btn:hover { background:rgba(255,255,255,0.4); }
+.group-count {
+  background:rgba(0,0,0,0.2); color:white;
+  padding:5px 14px; border-radius:14px; font-size:24px; font-weight:800; white-space:nowrap;
+}
+
+/* ── STICKER ACTION BUTTONS ── */
+.sticker-actions {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:5px; padding:9px 10px;
+  background:#fafbff; border-bottom:1.5px solid var(--border);
+}
+.sticker-btn {
+  display:flex; align-items:center; gap:6px;
+  padding:8px 10px; border-radius:10px; border:2px solid;
+  font-family:'Nanum Gothic',sans-serif; font-size:12px; font-weight:700;
+  cursor:pointer; transition:all 0.15s; line-height:1.3; text-align:left;
+}
+.sticker-btn:hover { transform:scale(1.04); filter:brightness(0.97); }
+.sticker-btn:active { transform:scale(0.97); }
+.sticker-btn .s-icon { flex-shrink:0; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-size:20px; }
+.sticker-btn .s-label { flex:1; }
+.sticker-btn .s-label small { display:block; font-size:10px; opacity:0.65; margin-top:1px; }
+.count-badge {
+  background:rgba(0,0,0,0.1); border-radius:7px;
+  padding:2px 7px; font-size:12px; font-weight:800; flex-shrink:0;
+}
+.sb-care    { background:#fdf2f8; color:#9d174d; border-color:#f9a8d4; }
+.sb-help    { background:#fffbeb; color:#92400e; border-color:#fcd34d; }
+.sb-present { background:#f0fdf4; color:#14532d; border-color:#4ade80; }
+.sb-clean   { background:#eff6ff; color:#1e40af; border-color:#93c5fd; }
+.sb-care .count-badge    { background:#fce7f3; color:#9d174d; }
+.sb-help .count-badge    { background:#fef3c7; color:#92400e; }
+.sb-present .count-badge { background:#dcfce7; color:#14532d; }
+.sb-clean .count-badge   { background:#dbeafe; color:#1e40af; }
+
+/* ── STICKER GRID ── */
+.sticker-grid {
+  display:grid; grid-template-columns:repeat(6,1fr);
+  gap:4px; padding:9px 10px; background:#fdfdff;
+}
+.sticker-cell {
+  width:100%; aspect-ratio:1; border-radius:50%;
+  border:1.5px dashed #c8d5f5;
+  display:flex; align-items:center; justify-content:center;
+  font-size:9px; font-weight:700; color:#c8d5f5;
+  background:#f8f9ff; overflow:hidden; transition:transform 0.2s;
+}
+.sticker-cell.filled {
+  border:2px solid transparent;
+  animation: popIn 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+.sticker-cell.filled .emoji-wrap {
+  width:100%; height:100%; display:flex; align-items:center; justify-content:center; line-height:1;
+}
+.sticker-cell.filled:hover { transform:scale(1.18) rotate(-6deg); cursor:default; }
+.sticker-cell.care    { background:#fce7f3; }
+.sticker-cell.help    { background:#fef9c3; }
+.sticker-cell.present { background:#dcfce7; }
+.sticker-cell.clean   { background:#dbeafe; }
+
+@keyframes popIn {
+  0%   { transform:scale(0) rotate(-25deg); opacity:0; }
+  60%  { transform:scale(1.28) rotate(6deg); opacity:1; }
+  100% { transform:scale(1) rotate(0); opacity:1; }
+}
+
+/* ── PROGRESS ── */
+.group-footer {
+  padding:7px 10px 10px; display:flex; align-items:center; gap:7px;
+  background:#fafbff;
+}
+.progress-bar-wrap { flex:1; height:7px; border-radius:4px; background:#e8ecf8; overflow:hidden; }
+.progress-bar { height:100%; border-radius:4px; transition:width 0.5s ease; }
+.progress-label { font-size:11px; font-weight:800; white-space:nowrap; }
+
+/* ── CONGRATS ── */
+.congrats-banner {
+  display:none; text-align:center; padding:7px;
+  font-family:'Jua',sans-serif; font-size:13px; color:white;
+  background:linear-gradient(90deg,#ffd740,#ff6b9d,#ffd740); background-size:200% 100%;
+}
+.congrats-banner.show { display:block; animation:goldShift 2s linear infinite; }
+@keyframes goldShift { 0%{background-position:0%} 100%{background-position:200%} }
+
+/* ── MODAL ── */
+.modal-overlay {
+  display:none; position:fixed; inset:0;
+  background:rgba(10,20,60,0.45); z-index:200;
+  align-items:center; justify-content:center; backdrop-filter:blur(4px);
+}
+.modal-overlay.open { display:flex; }
+.modal {
+  background:white; border-radius:20px; padding:26px;
+  max-width:360px; width:90%; text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,0.2);
+  animation:modalIn 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  border:1.5px solid var(--border);
+}
+@keyframes modalIn { from{transform:scale(0.7);opacity:0} to{transform:scale(1);opacity:1} }
+.modal h2 { font-family:'Jua',sans-serif; font-size:20px; color:var(--text); margin-bottom:14px; }
+.modal input {
+  width:100%; padding:10px 14px; border-radius:10px;
+  border:2px solid var(--border); background:white;
+  font-family:'Nanum Gothic',sans-serif; font-size:15px; color:var(--text); outline:none; margin-bottom:12px;
+}
+.modal input:focus { border-color:#3b6fd4; }
+.modal-btns { display:flex; gap:10px; justify-content:center; }
+
+/* ── BUTTONS ── */
+.btn {
+  padding:7px 16px; border-radius:18px; border:none;
+  font-family:'Jua',sans-serif; font-size:13px;
+  cursor:pointer; transition:all 0.2s; white-space:nowrap;
+}
+.btn-primary { background:linear-gradient(135deg,#3b6fd4,#7c3aed); color:white; }
+.btn-primary:hover { transform:translateY(-1px); box-shadow:0 4px 16px rgba(59,111,212,0.35); }
+.btn-danger { background:#fff0f0; color:#e53e3e; border:1.5px solid #ffcece; }
+.btn-danger:hover { background:#ffe0e0; }
+.btn-sm { padding:3px 9px; font-size:11px; }
+
+/* ── TOAST ── */
+.toast {
+  position:fixed; bottom:20px; left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:#1a2340; color:white;
+  padding:10px 22px; border-radius:30px; font-size:14px; font-weight:700;
+  z-index:300; transition:transform 0.3s ease; pointer-events:none;
+  box-shadow:0 4px 20px rgba(0,0,0,0.25);
+}
+.toast.show { transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-title">
+      <h1>🧬 칭찬 스티커판</h1>
+      <div class="sub">⭐ <span class="emphasis-tag">모둠이 힘을 합치면</span> 스티커가 가득 차요!</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div id="syncStatus" class="sync-status">🔄 연결 중...</div>
+      <div class="header-science">🔬🛸🪐⚗️🔭</div>
+    </div>
+  </div>
+</header>
+
+<!-- 클라우드 설정 모달 -->
+<div class="setup-overlay" id="setupOverlay">
+  <div class="setup-box" id="setupBox">
+    <!-- JS로 내용 채움 -->
+  </div>
+</div>
+
+<nav class="day-tabs" id="dayTabs"></nav>
+
+<div class="legend-bar">
+  <span style="font-size:11px;font-weight:800;color:#6b7a99;margin-right:4px;">스티커:</span>
+  <div class="legend-item legend-care">💖 배려 있는 행동 <strong>+3</strong></div>
+  <div class="legend-item legend-help">🤝 서로 도움 <strong>+3</strong></div>
+  <div class="legend-item legend-present">🎤 발표 잘함 <strong>+2</strong></div>
+  <div class="legend-item legend-clean" id="legendClean">🧹 정리정돈 <strong>+2</strong></div>
+</div>
+
+<div id="pages"></div>
+
+<div class="modal-overlay" id="renameModal">
+  <div class="modal">
+    <h2>✏️ 모둠 이름 바꾸기</h2>
+    <input type="text" id="renameInput" placeholder="새 모둠 이름" maxlength="12">
+    <div class="modal-btns">
+      <button class="btn btn-primary" onclick="confirmRename()">확인</button>
+      <button class="btn btn-danger" onclick="closeModal()">취소</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const TOTAL = 30;
+
+// ── 빗자루 SVG를 DOM으로 생성 (innerHTML 버그 방지) ──
+function makeBroomSVG(size) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 150 150');
+  svg.setAttribute('width', size); svg.setAttribute('height', size);
+  svg.style.display='block';
+
+  svg.innerHTML = `
+    <defs>
+      <radialGradient id="bgBr" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#e3f2fd"/>
+        <stop offset="100%" stop-color="#bbdefb"/>
+      </radialGradient>
+      <linearGradient id="hdBr" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#5c9bd6"/>
+        <stop offset="100%" stop-color="#1565c0"/>
+      </linearGradient>
+      <linearGradient id="heBr" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#42a5f5"/>
+        <stop offset="100%" stop-color="#1565c0"/>
+      </linearGradient>
+    </defs>
+    <circle cx="75" cy="75" r="70" fill="url(#bgBr)" stroke="#90caf9" stroke-width="2.5"/>
+    <line x1="90" y1="28" x2="45" y2="105" stroke="url(#hdBr)" stroke-width="9" stroke-linecap="round"/>
+    <line x1="88" y1="30" x2="43" y2="107" stroke="rgba(255,255,255,0.35)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="32" y1="98" x2="24" y2="122" stroke="#1565c0" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="38" y1="101" x2="32" y2="126" stroke="#1976d2" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="44" y1="103" x2="40" y2="128" stroke="#1565c0" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="50" y1="103" x2="49" y2="128" stroke="#1976d2" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="56" y1="102" x2="57" y2="127" stroke="#1565c0" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="62" y1="99" x2="65" y2="124" stroke="#1976d2" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="67" y1="95" x2="73" y2="119" stroke="#1565c0" stroke-width="4.5" stroke-linecap="round"/>
+    <ellipse cx="49" cy="103" rx="21" ry="6" fill="url(#heBr)" stroke="#0d47a1" stroke-width="1.5"/>
+    <ellipse cx="49" cy="100" rx="19" ry="5" fill="#64b5f6" stroke="#42a5f5" stroke-width="1"/>
+    <g transform="translate(110,32)">
+      <line x1="0" y1="-13" x2="0" y2="13" stroke="#1e88e5" stroke-width="3" stroke-linecap="round"/>
+      <line x1="-13" y1="0" x2="13" y2="0" stroke="#1e88e5" stroke-width="3" stroke-linecap="round"/>
+      <line x1="-8" y1="-8" x2="8" y2="8" stroke="#90caf9" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="8" y1="-8" x2="-8" y2="8" stroke="#90caf9" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="3.5" fill="#e3f2fd"/>
+    </g>
+    <g transform="translate(28,36)">
+      <path d="M0,-10 L2.2,-3.4 L9.5,-3.1 L3.8,1.3 L5.9,8.1 L0,4.2 L-5.9,8.1 L-3.8,1.3 L-9.5,-3.1 L-2.2,-3.4 Z" fill="#1e88e5" stroke="#1565c0" stroke-width="0.8"/>
+    </g>
+    <g transform="translate(120,68)">
+      <line x1="0" y1="-7" x2="0" y2="7" stroke="#1e88e5" stroke-width="2" stroke-linecap="round"/>
+      <line x1="-7" y1="0" x2="7" y2="0" stroke="#1e88e5" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(22,80)">
+      <path d="M0,-7 L1.6,-2.4 L6.6,-2.2 L2.6,0.9 L4.1,5.7 L0,3 L-4.1,5.7 L-2.6,0.9 L-6.6,-2.2 L-1.6,-2.4 Z" fill="#42a5f5" opacity="0.85"/>
+    </g>
+    <circle cx="105" cy="50" r="3" fill="#1e88e5" opacity="0.7"/>
+    <circle cx="126" cy="48" r="2" fill="#90caf9" opacity="0.85"/>
+    <circle cx="30" cy="55" r="2.2" fill="#42a5f5" opacity="0.7"/>
+    <circle cx="115" cy="85" r="1.8" fill="#64b5f6" opacity="0.65"/>
+  `;
+  return svg;
+}
+
+// 범례에 SVG 빗자루 삽입
+(function() {
+  const lc = document.getElementById('legendClean');
+  lc.innerHTML = '';
+  lc.appendChild(makeBroomSVG(18));
+  const txt = document.createTextNode(' 정리정돈 ');
+  lc.appendChild(txt);
+  const strong = document.createElement('strong');
+  strong.textContent = '+2';
+  lc.appendChild(strong);
+})();
+
+// ── TYPES 정의 ──
+const TYPES = {
+  care:    { label:'배려 있는 행동', emoji:'💖', count:3, cls:'care',    btnCls:'sb-care'    },
+  help:    { label:'서로 도움',      emoji:'🤝', count:3, cls:'help',    btnCls:'sb-help'    },
+  present: { label:'발표 잘함',      emoji:'🎤', count:2, cls:'present', btnCls:'sb-present' },
+  clean:   { label:'정리정돈',       emoji:null, count:2, cls:'clean',   btnCls:'sb-clean', isSVG:true },
+};
+
+const SCHEDULE = [
+  { day:'월요일', emoji:'🌙', color:'#3b6fd4', parts:[{label:'1부',groupCount:3},{label:'2부',groupCount:4},{label:'3부',groupCount:3}] },
+  { day:'화요일', emoji:'🔥', color:'#e05c00', parts:[{label:'1부',groupCount:6},{label:'2부',groupCount:3}] },
+  { day:'수요일', emoji:'🌿', color:'#15803d', parts:[{label:'1부',groupCount:4},{label:'2부',groupCount:6}] },
+  { day:'목요일', emoji:'⚡', color:'#b45309', parts:[{label:'1부',groupCount:4}] },
+  { day:'금요일', emoji:'🚀', color:'#7c3aed', parts:[{label:'1부',groupCount:6},{label:'2부',groupCount:4}] },
+];
+
+const CARD_GRADIENTS = [
+  ['#3b82f6','#6366f1'],['#ec4899','#f43f5e'],['#10b981','#14b8a6'],
+  ['#8b5cf6','#a855f7'],['#f59e0b','#f97316'],['#06b6d4','#0ea5e9'],
+];
+const CARD_ACCENT = ['#3b82f6','#ec4899','#10b981','#8b5cf6','#f59e0b','#06b6d4'];
+const PART_COLORS = ['#3b6fd4','#e05c00','#7c3aed'];
+const SCI_ICONS   = ['🔬','🧪','🔭','🛸','🌌','⚡'];
+
+// 동기부여 치얼업 문구
+const CHEERS = [
+  '🌟 오늘도 최선을 다하는 우리 모둠! 파이팅!',
+  '🚀 함께하면 더 멀리 갈 수 있어요!',
+  '💪 서로 도우면 스티커가 쑥쑥 찬다!',
+  '🎉 칭찬은 고래도 춤추게 해요!',
+  '⭐ 작은 배려가 큰 행복을 만들어요!',
+  '🔬 과학자처럼 탐구하고 친구처럼 도와요!',
+];
+let cheerIdx = 0;
+function rotateCheer() {
+  cheerIdx++;
+  const msg = CHEERS[cheerIdx % CHEERS.length];
+  SCHEDULE.forEach((_,di) => {
+    const bar = document.getElementById(`cheerBar-${di}`);
+    if (bar) bar.textContent = msg;
+  });
+}
+
+const SAVE_KEY   = 'stickerBoard_v1';
+const BIN_KEY_LS = 'stickerBoard_binId'; // localStorage에 bin ID 저장
+
+// ── JSONBin API (무료 클라우드 저장소) ──
+// jsonbin.io 무료 플랜 — 별도 가입 없이 마스터키로 bin 생성 가능
+// 마스터 API 키 (공용 데모키 — 실제 서비스 시 본인 키로 교체 권장)
+const JSONBIN_MASTER_KEY = '$2a$10$mIHAsMBehLp7zrqPkW9hFeq5pFvxQXzGsatgBjdG2Faj1hgLLxv4q';
+const JSONBIN_API        = 'https://api.jsonbin.io/v3';
+
+let binId       = null;   // 현재 사용 중인 bin ID
+let isSyncing   = false;
+let pendingSave = false;
+let saveTimer   = null;
+
+function setSyncStatus(type, msg) {
+  const el = document.getElementById('syncStatus');
+  if (!el) return;
+  el.className = `sync-status ${type}`;
+  el.textContent = msg;
+}
+
+// ── 데이터 직렬화 (사진 제외 — 용량 절약) ──
+function serializeState() {
+  return state.map(day => day.map(part => part.map(g => ({
+    name: g.name,
+    stickers: g.stickers
+  }))));
+}
+
+// ── 데이터 복원 ──
+function applyStateData(saved) {
+  saved.forEach((day, di) => {
+    if (!state[di]) return;
+    day.forEach((part, pi) => {
+      if (!state[di][pi]) return;
+      state[di][pi] = part.map((g, gi) => ({
+        name: g.name || `${gi+1}모둠`,
+        stickers: g.stickers || [],
+        photo: (state[di][pi][gi] && state[di][pi][gi].photo) || null
+      }));
+    });
+  });
+}
+
+// ── 로컬 백업 저장 ──
+function saveLocal() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(serializeState())); } catch(e) {}
+}
+function loadLocal() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) applyStateData(JSON.parse(raw));
+  } catch(e) {}
+}
+
+// ── 사진 로컬 저장 ──
+function savePhotosLocal() {
+  try {
+    const photos = state.map(day => day.map(part => part.map(g => g.photo || null)));
+    localStorage.setItem(SAVE_KEY+'_photos', JSON.stringify(photos));
+  } catch(e) {}
+}
+function loadPhotosLocal() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY+'_photos');
+    if (!raw) return;
+    const photos = JSON.parse(raw);
+    photos.forEach((day,di)=>{
+      if(!state[di]) return;
+      day.forEach((part,pi)=>{
+        if(!state[di][pi]) return;
+        part.forEach((p,gi)=>{ if(state[di][pi][gi]) state[di][pi][gi].photo=p; });
+      });
+    });
+  } catch(e) {}
+}
+
+// ── JSONBin: bin 새로 만들기 ──
+async function createBin() {
+  const res = await fetch(`${JSONBIN_API}/b`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Master-Key': JSONBIN_MASTER_KEY,
+      'X-Bin-Name': '칭찬스티커판',
+      'X-Bin-Private': 'false'
+    },
+    body: JSON.stringify({ data: serializeState(), v: 1 })
+  });
+  if (!res.ok) throw new Error('bin 생성 실패');
+  const json = await res.json();
+  return json.metadata.id;
+}
+
+// ── JSONBin: 읽기 ──
+async function readBin(id) {
+  const res = await fetch(`${JSONBIN_API}/b/${id}/latest`, {
+    headers: { 'X-Master-Key': JSONBIN_MASTER_KEY }
+  });
+  if (!res.ok) throw new Error('읽기 실패');
+  const json = await res.json();
+  return json.record;
+}
+
+// ── JSONBin: 쓰기 ──
+async function writeBin(id) {
+  const res = await fetch(`${JSONBIN_API}/b/${id}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Master-Key': JSONBIN_MASTER_KEY
+    },
+    body: JSON.stringify({ data: serializeState(), v: 1 })
+  });
+  if (!res.ok) throw new Error('쓰기 실패');
+}
+
+// ── 저장 (디바운스 1.5초) ──
+function saveState() {
+  saveLocal();
+  savePhotosLocal();
+  if (!binId) return;
+  clearTimeout(saveTimer);
+  setSyncStatus('saving','💾 저장 중...');
+  saveTimer = setTimeout(async () => {
+    if (isSyncing) { pendingSave = true; return; }
+    isSyncing = true;
+    try {
+      await writeBin(binId);
+      setSyncStatus('ok','☁️ 저장됨 ✓');
+    } catch(e) {
+      setSyncStatus('err','⚠️ 저장 실패 (로컬 보관)');
+    } finally {
+      isSyncing = false;
+      if (pendingSave) { pendingSave = false; saveState(); }
+    }
+  }, 1500);
+}
+
+// ── 초기 설정 화면 ──
+function showSetup(mode) {
+  const overlay = document.getElementById('setupOverlay');
+  const box     = document.getElementById('setupBox');
+  overlay.classList.add('open');
+
+  if (mode === 'new') {
+    // 새 코드 발급
+    box.innerHTML = `
+      <h2>🧬 칭찬 스티커판 설정</h2>
+      <p>처음 사용하시는군요!<br>아래 <strong>공유 코드</strong>를 메모해 두세요.<br>다른 교실 PC에서 이 코드를 입력하면<br>같은 스티커 기록을 공유할 수 있어요! 📋</p>
+      <div id="newCodeWrap" style="margin-bottom:16px;color:#9fa8da;font-size:13px;">⏳ 코드 생성 중...</div>
+      <button class="btn btn-primary" id="startBtn" style="width:100%;padding:12px;font-size:16px;" disabled>시작하기 →</button>`;
+
+    createBin().then(id => {
+      binId = id;
+      localStorage.setItem(BIN_KEY_LS, id);
+      const wrap = document.getElementById('newCodeWrap');
+      wrap.innerHTML = `
+        <div style="margin-bottom:6px;font-size:12px;color:#6b7a99;">📌 공유 코드 (메모 필수!)</div>
+        <div class="code-box">
+          <span id="generatedCode">${id}</span>
+          <button class="copy-code-btn" onclick="copyCode()">복사</button>
+        </div>`;
+      const btn = document.getElementById('startBtn');
+      btn.disabled = false;
+      btn.onclick = () => {
+        overlay.classList.remove('open');
+        setSyncStatus('ok','☁️ 연결됨 ✓');
+        showToast('✅ 새 공유 코드가 생성됐어요! 코드를 메모해 두세요.');
+      };
+    }).catch(() => {
+      document.getElementById('newCodeWrap').innerHTML = `<p style="color:#e53e3e;font-size:12px;">⚠️ 네트워크 오류. 오프라인 모드로 시작합니다.</p>`;
+      const btn = document.getElementById('startBtn');
+      btn.disabled = false; btn.textContent = '오프라인으로 시작';
+      btn.onclick = () => { overlay.classList.remove('open'); setSyncStatus('err','오프라인 모드'); };
+    });
+
+  } else {
+    // 코드 입력 화면
+    box.innerHTML = `
+      <h2>🔗 공유 코드 입력</h2>
+      <p>다른 PC에서 발급받은<br><strong>공유 코드</strong>를 입력하세요.<br>같은 스티커 기록을 불러올 수 있어요!</p>
+      <input class="setup-input" id="codeInput" placeholder="코드 붙여넣기" maxlength="30">
+      <button class="btn btn-primary" style="width:100%;padding:11px;font-size:15px;margin-bottom:10px;" onclick="connectBin()">연결하기 →</button>
+      <div class="setup-divider">또는</div>
+      <button class="btn" style="width:100%;padding:10px;background:#f0f4ff;color:#3b6fd4;border:1.5px solid #c7d8ff;font-size:13px;" onclick="showSetup('new')">새 공유 코드 만들기</button>
+      <div id="connectMsg" style="margin-top:10px;font-size:12px;color:#6b7a99;min-height:18px;"></div>`;
+  }
+}
+
+async function connectBin() {
+  const input = document.getElementById('codeInput');
+  const msg   = document.getElementById('connectMsg');
+  const id    = (input ? input.value.trim() : '');
+  if (!id) { if(msg) msg.textContent='코드를 입력해 주세요.'; return; }
+  if(msg) msg.textContent = '⏳ 연결 중...';
+  try {
+    const record = await readBin(id);
+    binId = id;
+    localStorage.setItem(BIN_KEY_LS, id);
+    if (record && record.data) applyStateData(record.data);
+    saveLocal();
+    document.getElementById('setupOverlay').classList.remove('open');
+    setSyncStatus('ok','☁️ 연결됨 ✓');
+    // 전체 다시 렌더
+    document.getElementById('pages').innerHTML='';
+    buildPages();
+    showToast('✅ 공유 코드 연결 완료! 데이터를 불러왔어요.');
+  } catch(e) {
+    if(msg) msg.textContent='❌ 코드를 찾을 수 없어요. 다시 확인해 주세요.';
+  }
+}
+
+function copyCode() {
+  const code = document.getElementById('generatedCode');
+  if (!code) return;
+  navigator.clipboard.writeText(code.textContent).then(()=>showToast('📋 코드가 복사됐어요!')).catch(()=>{});
+}
+
+// ── 초기 로드 ──
+async function initCloud() {
+  const savedId = localStorage.getItem(BIN_KEY_LS);
+  loadLocal(); loadPhotosLocal();
+
+  if (!savedId) {
+    // 처음 사용 → 새 코드 발급 화면
+    showSetup('new');
+    return;
+  }
+
+  // 기존 bin ID로 연결 시도
+  binId = savedId;
+  setSyncStatus('saving','🔄 동기화 중...');
+  try {
+    const record = await readBin(savedId);
+    if (record && record.data) {
+      applyStateData(record.data);
+      saveLocal();
+    }
+    setSyncStatus('ok','☁️ 동기화됨 ✓');
+    // 전체 다시 렌더
+    document.getElementById('pages').innerHTML='';
+    buildPages();
+    showToast('☁️ 최신 스티커 기록을 불러왔어요!');
+  } catch(e) {
+    setSyncStatus('err','⚠️ 오프라인 (로컬 데이터 사용)');
+    showToast('⚠️ 네트워크 없음 — 로컬 저장 기록 사용 중');
+  }
+}
+
+let state = SCHEDULE.map(d => d.parts.map(p =>
+  Array.from({length:p.groupCount}, (_,gi) => ({ name:`${gi+1}모둠`, stickers:[], photo:null }))
+));
+loadLocal(); loadPhotosLocal();
+
+let currentDay = 0;
+let renameTarget = null;
+
+// ── 탭 ──
+function buildTabs() {
+  const nav = document.getElementById('dayTabs');
+  nav.innerHTML = '';
+  SCHEDULE.forEach((d,di) => {
+    const total = d.parts.reduce((s,p)=>s+p.groupCount,0);
+    const btn = document.createElement('button');
+    btn.className = 'day-tab' + (di===currentDay?' active':'');
+    btn.style.setProperty('--tab-color', d.color);
+    btn.innerHTML = `${d.emoji} ${d.day}<span class="day-count">(${total}모둠)</span>`;
+    btn.onclick = () => switchDay(di);
+    nav.appendChild(btn);
+  });
+}
+
+// ── 페이지 ──
+function buildPages() {
+  const container = document.getElementById('pages');
+  container.innerHTML = '';
+  SCHEDULE.forEach((d,di) => {
+    const page = document.createElement('div');
+    page.id = `page-${di}`;
+    page.className = 'day-page' + (di===currentDay?' active':'');
+
+    // 치얼업 배너
+    const cheerDiv = document.createElement('div');
+    cheerDiv.className = 'cheer-bar';
+    cheerDiv.id = `cheerBar-${di}`;
+    cheerDiv.textContent = CHEERS[0];
+    page.appendChild(cheerDiv);
+
+    // 섹션 헤더
+    const sw = document.createElement('div');
+    sw.className = 'section-wrap';
+    sw.innerHTML = `
+      <div class="section-header">
+        <div class="section-title">
+          <div class="section-dot" style="background:${d.color};box-shadow:0 0 6px ${d.color}88"></div>
+          ${d.emoji} ${d.day} 수업
+        </div>
+        <span class="section-badge">🌟 <span class="emphasis-tag" style="font-size:12px">모둠이 힘을 합치면</span> 30칸 완성!</span>
+      </div>`;
+    page.appendChild(sw);
+
+    d.parts.forEach((p,pi) => {
+      const pc = PART_COLORS[pi % PART_COLORS.length];
+      const partDiv = document.createElement('div');
+      partDiv.className = 'part-section';
+      partDiv.innerHTML = `
+        <div class="part-header" id="ph-${di}-${pi}">
+          <div class="part-title">
+            <div class="part-orb" style="background:${pc};box-shadow:0 0 5px ${pc}88"></div>
+            <span style="color:${pc}">${p.label}</span>
+          </div>
+          <div class="part-actions" id="pa-${di}-${pi}"></div>
+        </div>
+        <div class="groups-container" id="gc-${di}-${pi}"></div>`;
+      page.appendChild(partDiv);
+    });
+
+    container.appendChild(page);
+  });
+
+  SCHEDULE.forEach((_,di) => SCHEDULE[di].parts.forEach((_,pi) => renderPartGroups(di,pi)));
+
+  // 치얼업 문구 자동 교체
+  setInterval(rotateCheer, 5000);
+}
+
+// ── 파트 헤더 ──
+function renderPartHeader(di,pi) {
+  const pa = document.getElementById(`pa-${di}-${pi}`);
+  if (!pa) return;
+  const count = state[di][pi].length;
+  pa.innerHTML = `
+    <span class="group-count-chip">${count}모둠</span>
+    <button class="btn-add-group" onclick="addGroup(${di},${pi})" ${count<6?'':'disabled'}>➕ 모둠 추가</button>
+    <button class="btn-del-group" onclick="delGroup(${di},${pi})" ${count>1?'':'disabled'}>➖ 삭제</button>
+    <button class="part-reset-btn" onclick="resetPart(${di},${pi})">🗑️ 초기화</button>`;
+}
+
+// ── 그룹 렌더 ──
+function renderPartGroups(di,pi) {
+  const gc = document.getElementById(`gc-${di}-${pi}`);
+  if (!gc) return;
+  gc.innerHTML = '';
+  const count = state[di][pi].length;
+  gc.className = `groups-container layout-${Math.min(count,6)}`;
+  state[di][pi].forEach((_,gi) => gc.appendChild(buildGroupCard(di,pi,gi)));
+  renderPartHeader(di,pi);
+  sizeEmojis();
+}
+
+// ── 카드 빌드 ──
+function buildGroupCard(di,pi,gi) {
+  const g   = state[di][pi][gi];
+  const idx = (gi + pi*2) % CARD_GRADIENTS.length;
+  const [c1,c2] = CARD_GRADIENTS[idx];
+  const accent   = CARD_ACCENT[idx];
+  const filled   = g.stickers.length;
+  const pct      = Math.round((filled/TOTAL)*100);
+  const counts   = Object.fromEntries(Object.keys(TYPES).map(k=>[k,0]));
+  g.stickers.forEach(s => counts[s.type]++);
+
+  const card = document.createElement('div');
+  card.className = 'group-card';
+
+  // 완성 배너
+  if (filled >= TOTAL) {
+    const cb = document.createElement('div');
+    cb.className = 'congrats-banner show';
+    cb.textContent = '🎊 스티커판 완성! 정말 대단해요! 🎊';
+    card.appendChild(cb);
+  }
+
+  // 헤더
+  const hdr = document.createElement('div');
+  hdr.className = 'group-header';
+  hdr.style.background = `linear-gradient(135deg,${c1},${c2})`;
+
+  // ── 사진 업로드 영역 ──
+  const photoArea = document.createElement('div');
+  photoArea.className = 'photo-area';
+
+  const photoCircle = document.createElement('div');
+  photoCircle.className = 'photo-circle';
+
+  if (g.photo) {
+    const img = document.createElement('img');
+    img.src = g.photo;
+    photoCircle.appendChild(img);
+  } else {
+    const placeholder = document.createElement('div');
+    placeholder.className = 'photo-placeholder';
+    placeholder.innerHTML = `<span class="cam-icon">📷</span><span>사진<br>추가</span>`;
+    photoCircle.appendChild(placeholder);
+  }
+
+  // 연필 편집 버튼
+  const editBtn = document.createElement('div');
+  editBtn.className = 'photo-edit-btn';
+  editBtn.textContent = '✏️';
+  editBtn.title = '사진 변경';
+
+  // 숨겨진 파일 input
+  const fileInput = document.createElement('input');
+  fileInput.type = 'file';
+  fileInput.accept = 'image/*';
+  fileInput.className = 'photo-input';
+  fileInput.onchange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      state[di][pi][gi].photo = ev.target.result;
+      saveState();
+      renderPartGroups(di, pi);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  // 클릭 시 파일 선택 열기
+  photoCircle.onclick = () => fileInput.click();
+  editBtn.onclick = (e) => { e.stopPropagation(); fileInput.click(); };
+
+  photoArea.appendChild(photoCircle);
+  photoArea.appendChild(editBtn);
+  photoArea.appendChild(fileInput);
+
+  const gname = document.createElement('div');
+  gname.className = 'group-name';
+  const nameSpan = document.createElement('span');
+  nameSpan.textContent = g.name;
+  const renBtn = document.createElement('button');
+  renBtn.className = 'rename-btn';
+  renBtn.textContent = '✏️';
+  renBtn.onclick = () => openRename(di,pi,gi);
+  gname.appendChild(nameSpan); gname.appendChild(renBtn);
+
+  const gcnt = document.createElement('div');
+  gcnt.className = 'group-count';
+  gcnt.textContent = `⭐ ${filled}/${TOTAL}`;
+
+  hdr.appendChild(photoArea);
+  hdr.appendChild(gname);
+  hdr.appendChild(gcnt);
+  card.appendChild(hdr);
+
+  // 스티커 액션 버튼
+  const sa = document.createElement('div');
+  sa.className = 'sticker-actions';
+  Object.entries(TYPES).forEach(([k,t]) => {
+    const btn = document.createElement('button');
+    btn.className = `sticker-btn ${t.btnCls}`;
+    btn.onclick = () => addStickers(di,pi,gi,k);
+
+    const iconWrap = document.createElement('span');
+    iconWrap.className = 's-icon';
+    if (t.isSVG) {
+      iconWrap.appendChild(makeBroomSVG(24));
+    } else {
+      iconWrap.textContent = t.emoji;
+    }
+
+    const lbl = document.createElement('span');
+    lbl.className = 's-label';
+    lbl.innerHTML = `${t.label}<small>+${t.count}개</small>`;
+
+    const badge = document.createElement('span');
+    badge.className = 'count-badge';
+    badge.textContent = counts[k];
+
+    btn.appendChild(iconWrap); btn.appendChild(lbl); btn.appendChild(badge);
+    sa.appendChild(btn);
+  });
+  card.appendChild(sa);
+
+  // 스티커 그리드
+  const grid = document.createElement('div');
+  grid.className = 'sticker-grid';
+  for (let i = 0; i < TOTAL; i++) {
+    const cell = document.createElement('div');
+    if (i < g.stickers.length) {
+      const s = g.stickers[i];
+      cell.className = `sticker-cell filled ${s.cls}`;
+      const wrap = document.createElement('div');
+      wrap.className = 'emoji-wrap';
+      if (s.isSVG) {
+        wrap.appendChild(makeBroomSVG('100%'));
+      } else {
+        wrap.textContent = s.emoji;
+      }
+      cell.appendChild(wrap);
+    } else {
+      cell.className = 'sticker-cell';
+      cell.textContent = i+1;
+    }
+    grid.appendChild(cell);
+  }
+  card.appendChild(grid);
+
+  // 푸터
+  const footer = document.createElement('div');
+  footer.className = 'group-footer';
+  footer.innerHTML = `
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" style="width:${pct}%;background:linear-gradient(90deg,${c1},${c2})"></div>
+    </div>
+    <div class="progress-label" style="color:${accent}">${pct}%</div>`;
+  const undoBtn = document.createElement('button');
+  undoBtn.className = 'btn btn-danger btn-sm';
+  undoBtn.textContent = '↩️';
+  undoBtn.onclick = () => removeLastSticker(di,pi,gi);
+  footer.appendChild(undoBtn);
+  card.appendChild(footer);
+
+  return card;
+}
+
+// ── 이모지 크기 동적 조정 ──
+function sizeEmojis() {
+  requestAnimationFrame(() => {
+    document.querySelectorAll(`#page-${currentDay} .sticker-cell.filled`).forEach(cell => {
+      const sz = cell.offsetWidth;
+      const wrap = cell.querySelector('.emoji-wrap');
+      if (!wrap || sz <= 0) return;
+      if (!wrap.querySelector('svg')) {
+        wrap.style.fontSize = Math.round(sz * 0.82) + 'px';
+      }
+    });
+  });
+}
+
+// ── 스티커 조작 ──
+function addStickers(di,pi,gi,type) {
+  const g = state[di][pi][gi];
+  const t = TYPES[type];
+  const room = TOTAL - g.stickers.length;
+  if (room <= 0) { showToast(`${g.name}의 스티커판이 가득 찼어요! 🎉`); return; }
+  const n = Math.min(t.count, room);
+  for (let i = 0; i < n; i++) g.stickers.push({ type, emoji:t.emoji, cls:t.cls, isSVG:!!t.isSVG });
+  saveState();
+  renderPartGroups(di,pi);
+  if (g.stickers.length >= TOTAL) setTimeout(()=>showToast(`🎊 ${g.name} 스티커판 완성!`),200);
+  else showToast(`${g.name}에 ${t.isSVG?'🧹':t.emoji} ${n}개 추가! 💾`);
+}
+
+function removeLastSticker(di,pi,gi) {
+  const g = state[di][pi][gi];
+  if (!g.stickers.length) { showToast('제거할 스티커가 없어요!'); return; }
+  g.stickers.pop();
+  saveState();
+  renderPartGroups(di,pi);
+  showToast(`${g.name} 스티커 1개 취소`);
+}
+
+function resetPart(di,pi) {
+  const d = SCHEDULE[di]; const p = d.parts[pi];
+  if (confirm(`${d.day} ${p.label} 스티커를 모두 초기화할까요?`)) {
+    state[di][pi] = Array.from({length:p.groupCount},(_,gi)=>({name:`${gi+1}모둠`,stickers:[],photo:null}));
+    saveState();
+    renderPartGroups(di,pi);
+    showToast(`${d.day} ${p.label} 초기화 완료`);
+  }
+}
+
+// ── 모둠 추가/삭제 ──
+function addGroup(di,pi) {
+  const groups = state[di][pi];
+  if (groups.length >= 6) { showToast('최대 6모둠까지 추가할 수 있어요!'); return; }
+  groups.push({ name:`${groups.length+1}모둠`, stickers:[], photo:null });
+  saveState();
+  renderPartGroups(di,pi);
+  const gc = document.getElementById(`gc-${di}-${pi}`);
+  if (gc) { const cards=gc.querySelectorAll('.group-card'); if(cards.length) cards[cards.length-1].classList.add('new-card'); }
+  showToast(`${SCHEDULE[di].day} ${SCHEDULE[di].parts[pi].label}에 ${groups.length}모둠 추가! ✅`);
+}
+
+function delGroup(di,pi) {
+  const groups = state[di][pi];
+  if (groups.length <= 1) { showToast('최소 1모둠은 있어야 해요!'); return; }
+  const removed = groups[groups.length-1].name;
+  if (groups[groups.length-1].stickers.length > 0) {
+    if (!confirm(`${removed}에 스티커가 있어요. 삭제할까요?`)) return;
+  }
+  groups.pop();
+  saveState();
+  renderPartGroups(di,pi);
+  showToast(`${removed} 삭제 완료`);
+}
+
+// ── 이름 변경 ──
+function openRename(di,pi,gi) {
+  renameTarget = {di,pi,gi};
+  document.getElementById('renameInput').value = state[di][pi][gi].name;
+  document.getElementById('renameModal').classList.add('open');
+  setTimeout(()=>document.getElementById('renameInput').focus(),50);
+}
+function confirmRename() {
+  const v = document.getElementById('renameInput').value.trim();
+  if (v && renameTarget) {
+    const {di,pi,gi}=renameTarget;
+    state[di][pi][gi].name=v;
+    saveState();
+    renderPartGroups(di,pi);
+  }
+  closeModal();
+}
+function closeModal() { document.getElementById('renameModal').classList.remove('open'); renameTarget=null; }
+
+// ── 탭 전환 ──
+function switchDay(di) {
+  currentDay = di;
+  document.querySelectorAll('.day-tab').forEach((t,i)=>t.classList.toggle('active',i===di));
+  document.querySelectorAll('.day-page').forEach((p,i)=>p.classList.toggle('active',i===di));
+  sizeEmojis();
+}
+
+// ── 토스트 ──
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'),2300);
+}
+
+document.getElementById('renameInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter') confirmRename();
+  if(e.key==='Escape') closeModal();
+});
+document.getElementById('renameModal').addEventListener('click',e=>{ if(e.target===e.currentTarget) closeModal(); });
+window.addEventListener('resize', sizeEmojis);
+
+// 헤더에 공유코드 변경 버튼 추가
+const hdrSub = document.querySelector('.header-title .sub');
+if (hdrSub) {
+  const changeBtn = document.createElement('button');
+  changeBtn.textContent = '🔗 코드 변경';
+  changeBtn.style.cssText = 'margin-left:10px;background:rgba(255,255,255,0.18);color:white;border:1px solid rgba(255,255,255,0.3);border-radius:8px;padding:2px 8px;font-size:10px;cursor:pointer;font-family:Nanum Gothic,sans-serif;font-weight:700;vertical-align:middle;';
+  changeBtn.onclick = () => showSetup('connect');
+  hdrSub.appendChild(changeBtn);
+}
+
+buildTabs();
+buildPages();
+initCloud();
+</script>
+</body>
+</html>
